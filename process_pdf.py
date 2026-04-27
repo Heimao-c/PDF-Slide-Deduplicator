@@ -144,7 +144,7 @@ def deduplicate_pdf(input_pdf: Path, output_dir: Path) -> DedupResult:
 
 def main() -> None:
     workspace_dir = Path(__file__).resolve().parent
-    default_output_dir = workspace_dir / "new"
+    default_output_dir = workspace_dir / "processed"
 
     parser = argparse.ArgumentParser(
         description="识别PDF右下角页码(如 1 / 113)，同页码仅保留最后一页。"
@@ -157,7 +157,7 @@ def main() -> None:
     parser.add_argument(
         "--output-dir",
         default=str(default_output_dir),
-        help="输出目录，默认是脚本目录下的 new 文件夹。",
+        help="输出目录，默认是脚本目录下的 processed 文件夹。",
     )
     parser.add_argument(
         "--recursive",

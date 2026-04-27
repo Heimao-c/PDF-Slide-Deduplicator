@@ -27,7 +27,7 @@ The script reads the page number text at the bottom-right (for example, `1 / 113
 3. 用 PyMuPDF 提取该区域文本并匹配页码模式。
 4. 若页码重复，持续覆盖索引，最终只保留最后一次出现的页面。
 5. 对未识别页码的页面，默认全部保留（避免误删）。
-6. 用 pypdf 按保留索引重组新 PDF，输出到 `new` 目录。
+6. 用 pypdf 按保留索引重组新 PDF，输出到 `processed` 目录。
 
 ### 4. CPU / GPU
 当前实现是纯文本解析流程：
@@ -46,7 +46,7 @@ python -m pip install -r requirements.txt
 在项目目录下执行：
 
 ```bash
-# 处理当前目录下所有 PDF（默认输出到 ./new）
+# 处理当前目录下所有 PDF（默认输出到 ./processed）
 python process_pdf.py
 
 # 处理单个 PDF
@@ -64,7 +64,7 @@ python process_pdf.py "C:/path/to/file.pdf" --output-dir "C:/path/to/output"
 
 ### 7. 输出文件
 输出文件名格式：`原文件名_dedup.pdf`  
-默认输出目录：`./new`
+默认输出目录：`./processed`
 
 ### 8. 已知限制与可调参数
 - 若页码不是可提取文本（例如被转成矢量图形），可能无法识别，该页会被保留。
@@ -96,7 +96,7 @@ Notes:
 3. Extract text from that area using PyMuPDF and match page number via regex.
 4. For duplicate numbers, keep overwriting index so the final one is the last occurrence.
 5. Keep all unnumbered pages to avoid accidental deletion.
-6. Rebuild output PDF with pypdf and save to `new`.
+6. Rebuild output PDF with pypdf and save to `processed`.
 
 ### 4. CPU or GPU?
 This implementation runs on CPU only:
@@ -115,7 +115,7 @@ python -m pip install -r requirements.txt
 Run from project root:
 
 ```bash
-# Process all PDFs in current folder (default output: ./new)
+# Process all PDFs in current folder (default output: ./processed)
 python process_pdf.py
 
 # Process a single PDF
@@ -133,7 +133,7 @@ python process_pdf.py "C:/path/to/file.pdf" --output-dir "C:/path/to/output"
 
 ### 7. Output
 Output naming: `input_filename_dedup.pdf`  
-Default output directory: `./new`
+Default output directory: `./processed`
 
 ### 8. Limitations and Tuning
 - If page labels are not real text (for example, converted to vector graphics), detection may fail and those pages are kept.
